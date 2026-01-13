@@ -1,0 +1,53 @@
+### 🔧 БАЗОВЫЕ ПЕРЕМЕННЫЕ
+@baseUrl = http://localhost:8080
+@api = {{baseUrl}}/api/v1
+
+###
+
+### 1. Получить все направления
+GET {{api}}/directions
+Accept: application/json
+
+###
+
+### 2. Ping
+GET {{api}}/directions/ping
+Accept: application/json
+
+###
+
+### 3. Список навыков
+GET {{api}}/directions/1/skills?withProgress=true
+Accept: application/json
+
+###
+
+### 4. Список вопросов навыка
+GET {{api}}/skills/1/questions?withProgress=true
+Accept: application/json
+
+###
+
+### 5. Ответ на вопрос
+POST {{api}}/questions/1/answers
+Content-Type: application/json
+Accept: application/json
+
+{
+    "userAnswer": "В структуре таблицы"
+}
+
+###
+
+### 5. Ответ на вопрос
+POST {{api}}/auth/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "newuser@example.com",
+    "password": "password123",
+    "name": "New User"
+}
+
+###

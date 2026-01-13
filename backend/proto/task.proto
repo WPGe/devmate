@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package Devmate;
+option php_namespace = "App\\Grpc\\Devmate";
+
+// gRPC service
+service TaskService {
+  rpc RunTask (TaskRequest) returns (TaskResponse);
+  rpc GetStatus (StatusRequest) returns (StatusResponse);
+}
+
+// запрос на запуск задачи
+message TaskRequest {
+  string command = 1;
+  string payload = 2;
+}
+
+// ответ после запуска задачи
+message TaskResponse {
+  string id = 1;
+  string message = 2;
+}
+
+// запрос статуса задачи
+message StatusRequest {
+  string id = 1;
+}
+
+// ответ со статусом задачи
+message StatusResponse {
+  string id = 1;
+  string status = 2;
+  string result = 3;
+}

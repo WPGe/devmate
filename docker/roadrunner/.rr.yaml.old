@@ -1,0 +1,30 @@
+version: '3'
+
+rpc:
+  listen: tcp://0.0.0.0:6002
+
+http:  # ← Обязательно!
+  address: 0.0.0.0:8080  # 0.0.0.0 в Docker!
+  pool:
+    num_workers: 2
+    command: "php /app/public/index.php"
+    env:
+      - XDEBUG_SESSION=1
+    max_jobs: 10
+    allocate_timeout: 60s
+    destroy_timeout: 60s
+
+grpc:
+  listen: tcp://0.0.0.0:6001
+  proto:
+    - /app/proto/task.proto
+    - /app/proto/training.proto
+  pool:
+    num_workers: 1
+    command: "php /app/bin/roadrunner/worker.php"
+    env:
+      - XDEBUG_SESSION: 1  # ← И здесь тоже!
+
+logs:
+  mode: development
+  level: debug

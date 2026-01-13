@@ -1,0 +1,142 @@
+version: "3.9"
+
+services:
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      args:
+        - USER_ID=${UID}
+        - GROUP_ID=${GID}
+    container_name: devmate-php
+    working_dir: /backend
+    volumes:
+      - ./backend:/backend
+      - ./docker/php/xdebug.ini:/usr/local/etc/php/conf.d/xdebug.ini:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    tty: true
+    environment:
+      PHP_IDE_CONFIG: "serverName=Docker"
+      XDEBUG_CONFIG: "idekey=PHPSTORM"
+    networks:
+      - app-network
+
+  roadrunner:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      args:
+        - USER_ID=${UID}
+        - GROUP_ID=${GID}
+    container_name: devmate-rr
+    working_dir: /backend
+    command: ["rr", "serve", "-c", "/etc/roadrunner/.rr.yaml"]
+    volumes:
+      - ./backend:/backend
+      - ./docker/roadrunner/.rr.yaml:/etc/roadrunner/.rr.yaml:ro
+      - ./docker/php/xdebug.ini:/usr/local/etc/php/conf.d/xdebug.ini:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      PHP_IDE_CONFIG: "serverName=Docker"
+      XDEBUG_CONFIG: "idekey=PHPSTORM"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8080:8080"  # HTTP порт для RR
+      - "6001:6001" # gRPC
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  redis:
+    image: redis:7.2
+    container_name: devmate-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 40s
+    networks:
+      - app-network
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: devmate-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: devmate
+      RABBITMQ_DEFAULT_PASS: devmate
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    networks:
+      - app-network
+
+  go-client:
+    build:
+      context: .
+      dockerfile: docker/go/Dockerfile
+      args:
+        - USER_ID=${UID}
+        - GROUP_ID=${GID}
+    environment:
+      - GOCACHE=/go-client/.cache/go-build
+      - GOMODCACHE=/go-client/.cache/go-mod
+    container_name: go-client
+    working_dir: /go-client
+    volumes:
+      - ./go-client:/go-client
+      - ./go-client/.cache/go-mod:/go-client/.cache/go-mod
+      - ./go-client/.cache/go-build:/go-client/.cache/go-build
+    tty: true
+    depends_on:
+      - roadrunner
+
+  postgres:
+    image: postgres:15
+    container_name: devmate-postgres
+    environment:
+      POSTGRES_USER: devmate
+      POSTGRES_PASSWORD: devmate
+      POSTGRES_DB: devmate
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./volumes/postgres:/var/lib/postgresql/data
+      - ./volumes/pgbench:/pgbench-scripts
+    networks:
+      - app-network
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: devmate-ollama
+    volumes:
+      - ./volumes/ollama:/root/.ollama  # ← сохраняет модели между перезапусками
+    networks:
+      - app-network
+    ports:
+      - "11434:11434"
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+          gateway: 172.20.0.1

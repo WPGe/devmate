@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package training;
+option php_namespace = "App\\Grpc\\Training";
+
+/**
+ * Основной сервис тренажёра.
+ * На старте предоставляет:
+ * - получение вопроса
+ * - отправку ответа и получение оценки
+ */
+service TrainingService {
+
+  /**
+   * Запросить вопрос для тренировки.
+   * Пока без фильтров — просто выдаём рандомный вопрос
+   * или по заранее выбранной теме на стороне сервиса.
+   */
+  rpc GetQuestion (GetQuestionRequest) returns (GetQuestionResponse);
+
+  /**
+   * Отправить ответ пользователя на проверку.
+   * Backend оценивает и возвращает результат:
+   * баллы, комментарии, что улучшить.
+   */
+  rpc SubmitAnswer (SubmitAnswerRequest) returns (SubmitAnswerResponse);
+}
+
+/** Запрос на получение вопроса. Пока пусто.
+ * Позже можно добавить:
+ * - topic
+ * - difficulty
+ * - previousQuestionId (чтобы не повторять)
+ */
+message GetQuestionRequest {}
+
+/** Ответ с вопросом */
+message GetQuestionResponse {
+  Question question = 1; // сам вопрос
+}
+
+/** Структура вопроса */
+message Question {
+  string id = 1;          // уникальный id вопроса
+  string topic = 2;       // тема (SQL, PHP, Архитектура и т.п.)
+  string text = 3;        // текст вопроса (основная формулировка)
+  int32 points = 4;       // базовая ценность вопроса (для расчёта опыта)
+}
+
+/** Запрос для отправки ответа */
+message SubmitAnswerRequest {
+  string question_id = 1; // на какой вопрос отвечаем
+  string answer = 2;      // текст ответа пользователя (из CLI)
+}
+
+/** Ответ на проверку */
+message SubmitAnswerResponse {
+  int32 score = 1;        // от 0 до 100 — насколько ответ хороший
+  string feedback = 2;    // комментарий: что улучшить или что было хорошо
+}

@@ -51,11 +51,15 @@ class Skill
     #[ORM\OrderBy(['position' => 'ASC'])]
     private Collection $questions;
 
+    #[ORM\OneToMany(targetEntity: SkillDependency::class, mappedBy: 'skill')]
+    private Collection $dependencies;
+
     public function __construct()
     {
         $this->projects = new ArrayCollection();
         $this->userProgress = new ArrayCollection();
         $this->questions = new ArrayCollection();
+        $this->dependencies = new ArrayCollection();
         $this->createdAt = new \DateTime();
     }
 

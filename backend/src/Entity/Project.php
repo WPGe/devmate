@@ -40,10 +40,14 @@ class Project
     #[ORM\OneToMany(targetEntity: UserPortfolio::class, mappedBy: 'project', cascade: ['persist', 'remove'])]
     private Collection $userPortfolios;
 
+    #[ORM\OneToMany(targetEntity: ProjectTask::class, mappedBy: 'project')]
+    private Collection $tasks;
+
     public function __construct()
     {
         $this->skills = new ArrayCollection();
         $this->userPortfolios = new ArrayCollection();
+        $this->tasks = new ArrayCollection();
         $this->createdAt = new \DateTime();
     }
 

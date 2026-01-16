@@ -10,6 +10,8 @@ import QuestionsPage from '@/pages/QuestionsPage.vue'
 import AnswerPage from '@/pages/AnswerPage.vue'
 import ProfilePage from '@/pages/ProfilePage.vue'
 import NotFoundPage from '@/pages/NotFoundPage.vue'
+import ProjectsPage from '@/pages/ProjectsPage.vue'
+import ProjectDetailPage from '@/pages/ProjectDetailPage.vue'
 
 const routes: RouteRecordRaw[] = [
     {
@@ -51,6 +53,18 @@ const routes: RouteRecordRaw[] = [
         component: AnswerPage,
         meta: { requiresAuth: true },
         name: 'answer',
+    },
+    {
+        path: '/projects',
+        component: ProjectsPage,
+        meta: { requiresAuth: true },
+        name: 'projects',
+    },
+    {
+        path: '/projects/:id',
+        component: ProjectDetailPage,
+        meta: { requiresAuth: true },
+        name: 'project-detail',
     },
     {
         path: '/profile',

@@ -2,73 +2,150 @@
   <header class="header">
     <div class="header-content">
       <div class="logo">
-        <h1>🎓 Learning Platform</h1>
+        <RouterLink to="/directions" class="logo-link">
+          🚀 EditorLearning
+        </RouterLink>
       </div>
-      <nav class="nav">
-        <RouterLink to="/questions" class="nav-link">Вопросы</RouterLink>
-        <RouterLink to="/profile" class="nav-link">Профиль</RouterLink>
-        <button @click="handleLogout" class="btn btn-secondary">
-          Выход
-        </button>
+
+      <nav class="nav-menu">
+        <RouterLink
+            to="/directions"
+            :class="['nav-item', { active: isActive('directions') }]"
+        >
+          🎯 Направления
+        </RouterLink>
+        <RouterLink
+            to="/projects"
+            :class="['nav-item', { active: isActive('projects') }]"
+        >
+          📚 Проекты
+        </RouterLink>
       </nav>
+
+      <div class="user-menu">
+        <button @click="logout" class="btn-logout">Выход</button>
+      </div>
     </div>
   </header>
 </template>
 
 <script setup lang="ts">
-import { useAuthStore } from '../../stores/auth.ts'
-import { useRouter } from 'vue-router'
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 
+const route = useRoute()
 const authStore = useAuthStore()
-const router = useRouter()
 
-const handleLogout = () => {
-  authStore.logout()
-  router.push('/login')
+const isActive = (name: string): boolean => {
+  return route.path.startsWith(`/${name}`)
+}
+
+const logout = async () => {
+  await authStore.logout()
 }
 </script>
 
 <style scoped>
 .header {
-  background: linear-gradient(135deg, #2180a0, #3db8c8);
-  color: white;
-  padding: 16px 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: white;
+  border-bottom: 1px solid #e0e6ed;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .header-content {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--spacing-md);
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  height: 60px;
 }
 
-.logo h1 {
-  margin: 0;
-  font-size: 24px;
+.logo-link {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-.nav {
+.logo-link:hover {
+  color: #2180a0;
+}
+
+.nav-menu {
   display: flex;
   gap: 24px;
-  align-items: center;
+  flex: 1;
+  margin-left: 48px;
 }
 
-.nav-link {
-  color: white;
+.nav-item {
+  font-size: 14px;
+  font-weight: 500;
+  color: #7f8c8d;
   text-decoration: none;
-  padding: 8px 12px;
+  transition: color 0.2s ease;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-item:hover {
+  color: #2c3e50;
+}
+
+.nav-item.active {
+  color: #2180a0;
+  border-bottom-color: #2180a0;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-logout {
+  padding: 6px 16px;
+  background: #e8f4f8;
+  color: #2180a0;
+  border: none;
   border-radius: 4px;
-  transition: background 0.2s;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.nav-link:hover {
-  background: rgba(255, 255, 255, 0.1);
+.btn-logout:hover {
+  background: #d1e9f0;
+  color: #1a6580;
 }
 
-.nav-link.router-link-active {
-  background: rgba(255, 255, 255, 0.2);
+@media (max-width: 768px) {
+  .header-content {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px var(--spacing-md);
+  }
+
+  .nav-menu {
+    margin-left: 0;
+    order: 3;
+    flex-basis: 100%;
+    gap: 16px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e0e6ed;
+  }
+
+  .nav-item {
+    font-size: 13px;
+  }
 }
 </style>

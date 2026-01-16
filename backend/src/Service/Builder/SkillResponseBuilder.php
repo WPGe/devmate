@@ -14,15 +14,15 @@ class SkillResponseBuilder
      * @param bool $withProgress
      * @return SkillResponse[]
      */
-    public function buildSkillsList(array $skills, bool $withProgress = false): array
+    public static function buildSkillsList(array $skills, bool $withProgress = false): array
     {
         return array_map(
-            fn(Skill $skill) => $this->buildSkillShort($skill, $withProgress),
+            fn(Skill $skill) => self::buildSkillShort($skill, $withProgress),
             $skills
         );
     }
 
-    public function buildSkillShort(Skill $skill, bool $withProgress = false): SkillResponse
+    public static function buildSkillShort(Skill $skill, bool $withProgress = false): SkillResponse
     {
         $progressDto = NULL;
 

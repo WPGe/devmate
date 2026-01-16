@@ -1,6 +1,21 @@
 ### 🔧 БАЗОВЫЕ ПЕРЕМЕННЫЕ
 @baseUrl = http://localhost:8080
 @api = {{baseUrl}}/api/v1
+@baseToken = eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE3Njg1NDMzMDIsImV4cCI6MTc2ODU0NjkwMiwicm9sZXMiOlsiUk9MRV9VU0VSIl0sImVtYWlsIjoidGVzdEB0ZXN0LmNvbSJ9.aQB58YXTum-MXFNvHUIafP6xx7oNBlg_00kjPf687cxDnijfcM1YcCJdfZeq2-fgJwilW8ztoRfbAyx67Ms8Fp9S-7GQoK2obERTLu3rZ9DNVKrGmAY-0GZi9HZnjL9vvUbbwUaTENPuRda3dNtSpEIKvgKmZG9HsBAykk2-JEgkWiUQGPy1v14uQzNgEwYOP97Ezt3kS3_iNTsfljAhp4YicWT9Ym2Du0hm2BYUO_fRK0HuSNaHeB3GW_aVbmROZqzL0lyWzU60bb2sTDEz9mfOvl_5TmUru46-hg2leSMOpBvOEHPF209P7WFGy7rAlzc1b-qBzUpAHGe_GLCO3g
+
+###
+
+### 0. Авторизация
+POST {{api}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "test@test.com",
+    "password": "test"
+}
+
+###
 
 ###
 
@@ -39,7 +54,7 @@ Accept: application/json
 
 ###
 
-### 5. Ответ на вопрос
+### 6. Регистрация
 POST {{api}}/auth/register
 Content-Type: application/json
 Accept: application/json
@@ -49,5 +64,19 @@ Accept: application/json
     "password": "password123",
     "name": "New User"
 }
+
+###
+
+### 7. Список проектов
+GET {{api}}/projects/
+Accept: application/json
+Authorization: Bearer {{baseToken}}
+
+###
+
+### 8. Детальная информация по проекту
+GET {{api}}/projects/3?withSkills=true
+Accept: application/json
+Authorization: Bearer {{baseToken}}
 
 ###

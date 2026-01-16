@@ -1,39 +1,74 @@
 <?php
+
 namespace App\Service;
 
-use App\Entity\Project;
 use App\Entity\User;
-use App\Entity\UserPortfolio;
 use App\Repository\ProjectRepository;
-use App\Repository\UserPortfolioRepository;
-use Doctrine\ORM\EntityManagerInterface;
+use App\DTO\Response\ProjectItemResponse;
+use App\Service\Builder\ProjectResponseBuilder;
 
-class ProjectService
+final readonly class ProjectService
 {
     public function __construct(
-        private ProjectRepository $projectRepository,
-        private UserPortfolioRepository $userPortfolioRepository,
-        private EntityManagerInterface $entityManager,
-    ) {}
-
-    public function getAllProjects(): array
+        private ProjectRepository      $projectRepository,
+        private ProjectResponseBuilder $responseBuilder,
+    )
     {
-        return $this->projectRepository->findAllOrdered();
     }
 
-    public function getProjectWithSkills(int $projectId): ?Project
+    /**
+     * @param int|null $directionId - фильтр по направлению обучения
+     * @param User|null $user - текущий пользователь
+     * @param bool $withProgress - включить прогресс пользователя
+     *
+     * @return ProjectItemResponse[]
+     */
+    public function getProjects(
+        ?int    $directionId = NULL,
+        ?User   $user = NULL,
+        bool    $withProgress = false,
+    ): array
     {
-        return $this->projectRepository->findById($projectId);
+        $projects = $this->projectRepository->findWithFilters(
+            directionId: $directionId,
+            userId: $user?->getId(),
+            withProgress: $withProgress,
+        );
+
+        return $this->responseBuilder->buildProjectList($projects, $withProgress);
     }
 
-    public function initializeProjectForUser(User $user, Project $project): void
+    /**
+     * Получить проект по ID
+     *
+     * @param int $projectId
+     * @param User|null $user
+     * @param bool $withTasks - включить задачи проекта
+     * @param bool $withProgress - включить прогресс пользователя
+     *
+     * @return ProjectItemResponse
+     */
+    public function getProjectById(
+        int   $projectId,
+        ?User $user = NULL,
+        bool  $withTasks = false,
+        bool  $withProgress = false,
+        bool  $withSkills = false,
+    ): ProjectItemResponse
     {
-        $existing = $this->userPortfolioRepository->findByUserAndProject($user, $project);
+        $project = $this->projectRepository->findWithOptions(
+            projectId: $projectId,
+            userId: $user?->getId(),
+            withTasks: $withTasks,
+            withProgress: $withProgress,
+            withSkills: $withSkills
+        );
 
-        if (!$existing) {
-            $portfolio = new UserPortfolio($user, $project);
-            $this->entityManager->persist($portfolio);
-            $this->entityManager->flush();
+        if(!$project)
+        {
+            throw new \InvalidArgumentException("Project #{$projectId} not found");
         }
+
+        return $this->responseBuilder->buildProject($project, $withProgress, $withTasks, $withSkills);
     }
 }

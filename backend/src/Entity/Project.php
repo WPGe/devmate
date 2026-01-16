@@ -163,4 +163,26 @@ class Project
         $this->userPortfolios->removeElement($userPortfolio);
         return $this;
     }
+
+    public function getTasks(): Collection
+    {
+        return $this->tasks;
+    }
+
+    public function addTask(ProjectTask $task): self
+    {
+        if (!$this->tasks->contains($task)) {
+            $this->tasks->add($task);
+            $task->setProject($this);
+        }
+        return $this;
+    }
+
+    public function removeTask(ProjectTask $task): self
+    {
+        if ($this->tasks->removeElement($task)) {
+            $task->setProject(null);
+        }
+        return $this;
+    }
 }

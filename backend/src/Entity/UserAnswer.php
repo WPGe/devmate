@@ -25,6 +25,9 @@ class UserAnswer
     #[ORM\Column(type: 'text')]
     private string $userAnswer;
 
+    #[ORM\Column(options: ['default' => 0])]
+    private int $xpEarned = 0;
+
     #[ORM\Column(nullable: true)]
     private ?int $aiScore = null;
 
@@ -84,6 +87,17 @@ class UserAnswer
     public function setUserAnswer(string $userAnswer): self
     {
         $this->userAnswer = $userAnswer;
+        return $this;
+    }
+
+    public function getXpEarned(): int
+    {
+        return $this->xpEarned;
+    }
+
+    public function setXpEarned(int $xpEarned): self
+    {
+        $this->xpEarned = $xpEarned;
         return $this;
     }
 

@@ -4,6 +4,7 @@ export interface UserAnswer {
     id: number
     userAnswer: string
     isCorrect: boolean
+    xpEarned: number
     aiScore: number
     aiFeedback: string
     aiExplanation: string

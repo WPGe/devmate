@@ -21,7 +21,7 @@
       </div>
       <div class="stat-card answered">
         <div class="stat-value">{{ questionsStore.answeredQuestions }}</div>
-        <div class="stat-label">Ответлено</div>
+        <div class="stat-label">Отвечено</div>
       </div>
       <div class="stat-card correct">
         <div class="stat-value">{{ questionsStore.correctAnswers }}</div>

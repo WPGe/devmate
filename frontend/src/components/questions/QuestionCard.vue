@@ -18,7 +18,7 @@
     <div v-if="question.userAnswer" class="user-answer">
       <div class="user-answer-header">
         <span>Ваш ответ:</span>
-        <span class="score">{{ question.userAnswer.aiScore }} XP</span>
+        <span class="score">{{ question.userAnswer.xpEarned }} XP</span>
       </div>
       <div class="user-answer-text">{{ question.userAnswer.userAnswer }}</div>
 
@@ -55,7 +55,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import type { Question, Skill } from '@/api/skills'
+import type { Skill } from '@/api/skills'
+import type { Question } from '@/api/questions'
 
 interface Props {
   question: Question

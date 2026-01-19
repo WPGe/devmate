@@ -62,7 +62,7 @@ class DirectionController extends AbstractController
     {
         /** @var User $user */
         $user = $this->getUser();
-        $withProgress = $request->query->getBoolean('withProgress');
+        $withProgress = $request->query->getBoolean('withProgress', true);
 
         $skills = $this->skillService->getSkillsByDirection($directionId, $user, $withProgress);
 

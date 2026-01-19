@@ -84,7 +84,7 @@
             {{ currentAnswer.isCorrect ? 'Правильно!' : 'Неправильно' }}
           </div>
           <div class="result-score">
-            {{ currentAnswer.aiScore }} / {{ question.xpReward }} XP
+            {{ currentAnswer.xpEarned }} / {{ question.xpReward }} XP
           </div>
         </div>
 

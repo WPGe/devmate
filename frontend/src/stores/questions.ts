@@ -45,7 +45,7 @@ export const useQuestionsStore = defineStore('questions', () => {
     })
 
     const totalXpEarned = computed(() => {
-        return questions.value.reduce((sum, q) => sum + (q.userAnswer?.aiScore || 0), 0)
+        return questions.value.reduce((sum, q) => sum + (q.userAnswer?.xpEarned || 0), 0)
     })
 
     const averageScore = computed(() => {

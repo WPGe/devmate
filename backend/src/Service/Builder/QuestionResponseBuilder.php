@@ -3,7 +3,6 @@
 namespace App\Service\Builder;
 
 use App\DTO\Response\QuestionResponse;
-use App\DTO\Response\UserAnswerResponse;
 use App\Entity\Question;
 
 class QuestionResponseBuilder
@@ -38,15 +37,7 @@ class QuestionResponseBuilder
 			$userAnswers = $question->getUserAnswers();
 			if (!$userAnswers->isEmpty()) {
 				$answer = $userAnswers->first();
-				$userAnswer = new UserAnswerResponse(
-					$answer->getId(),
-					$answer->getUserAnswer(),
-					$answer->isCorrect(),
-					$answer->getAiScore(),
-					$answer->getAiFeedback(),
-					$answer->getAiExplanation(),
-					$answer->getAnsweredAt(),
-				);
+                $userAnswer = UserAnswerResponseBuilder::build($answer);
 			}
 		}
 

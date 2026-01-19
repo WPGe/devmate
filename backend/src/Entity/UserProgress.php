@@ -12,6 +12,7 @@ class UserProgress
     public const STATUS_NOT_STARTED = 'not_started';
     public const STATUS_IN_PROGRESS = 'in_progress';
     public const STATUS_COMPLETED   = 'completed';
+    public const CORRECT_USER_SCORE  = 70;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]

@@ -32,7 +32,7 @@ class SkillController extends AbstractController
         {
             /** @var User $user */
             $user = $this->getUser();
-            $withProgress = $request->query->getBoolean("withProgress");
+            $withProgress = $request->query->getBoolean("withProgress", true);
 
             $questions = $this->questionService->getQuestionsBySkill(
                 $skillId,

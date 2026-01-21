@@ -70,6 +70,7 @@ const props = defineProps<Props>()
 const questionTypeLabel = computed(() => {
   const types: Record<string, string> = {
     'multiple_choice': '📋 Множественный выбор',
+    'true_false': '❓ Истина или Ложь',
     'text': '📝 Текстовый ответ',
     'coding': '💻 Код',
   }

@@ -43,7 +43,7 @@
         :to="`/directions/${directionId}/skills/${skill.id}/questions`"
         class="btn btn-primary btn-full"
     >
-      Начать
+      Перейти
     </RouterLink>
   </div>
 </template>
@@ -74,7 +74,7 @@ const statusLabel = computed(() => {
     case 'in_progress':
       return '⊘ В процессе'
     default:
-      return 'Не начинать'
+      return 'Не начато'
   }
 })
 

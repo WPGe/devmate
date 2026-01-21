@@ -33,6 +33,35 @@
           </div>
         </div>
 
+        <!-- Истина / Ложь -->
+        <div v-else-if="question.type === 'true_false'" class="form-group">
+          <label class="form-label">Выберите ответ:</label>
+          <div class="options-list">
+            <label class="radio-option true-false-option">
+              <input
+                  v-model="selectedOption"
+                  type="radio"
+                  value="true"
+                  name="answer"
+                  required
+                  :disabled="submitting"
+              />
+              <span class="option-text">✓ Да</span>
+            </label>
+            <label class="radio-option true-false-option">
+              <input
+                  v-model="selectedOption"
+                  type="radio"
+                  value="false"
+                  name="answer"
+                  required
+                  :disabled="submitting"
+              />
+              <span class="option-text">✗ Нет</span>
+            </label>
+          </div>
+        </div>
+
         <!-- Текстовый ответ -->
         <div v-else class="form-group">
           <label for="user-answer" class="form-label">Ваш ответ:</label>
@@ -151,6 +180,7 @@ const currentAnswer = computed(() => answersStore.currentAnswer)
 const questionTypeLabel = computed(() => {
   const types: Record<string, string> = {
     'multiple_choice': '📋 Множественный выбор',
+    'true_false': '❓ Истина или Ложь',
     'text': '📝 Текстовый ответ',
     'coding': '💻 Код',
   }
@@ -158,7 +188,7 @@ const questionTypeLabel = computed(() => {
 })
 
 const isFormValid = computed(() => {
-  if (props.question.type === 'multiple_choice') {
+  if (props.question.type === 'multiple_choice' || props.question.type === 'true_false') {
     return selectedOption.value.length > 0
   }
   return userAnswer.value.trim().length > 0
@@ -166,9 +196,13 @@ const isFormValid = computed(() => {
 
 const handleSubmit = async () => {
   try {
-    const answer = props.question.type === 'multiple_choice'
-        ? selectedOption.value
-        : userAnswer.value
+    let answer: string
+
+    if (props.question.type === 'multiple_choice' || props.question.type === 'true_false') {
+      answer = selectedOption.value
+    } else {
+      answer = userAnswer.value
+    }
 
     await answersStore.submitAnswer(props.question.id, answer)
     submitted.value = true
@@ -317,6 +351,35 @@ const closeModal = () => {
   cursor: pointer;
   font-size: 14px;
   color: #2c3e50;
+}
+
+/* Стили для истина/ложь */
+.true-false-option {
+  font-weight: 500;
+  background: #f9f9f9;
+}
+
+.true-false-option:hover {
+  background: #f0f9fb;
+}
+
+.true-false-option input[type="radio"]:checked ~ .option-text {
+  font-weight: 600;
+}
+
+.option-text {
+  font-size: 14px;
+  color: #2c3e50;
+  transition: all 0.2s;
+}
+
+.radio-option input[type="radio"]:checked {
+  accent-color: #2180a0;
+}
+
+.radio-option input[type="radio"]:checked ~ .option-text {
+  color: #2180a0;
+  font-weight: 500;
 }
 
 /* Текстовый ответ */

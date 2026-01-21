@@ -11,15 +11,15 @@ class DirectionResponseBuilder
      * @param DirectionProgressData[] $directionsWithProgress
      * @return DirectionResponse[]
      */
-    public function buildDirectionsList(array $directionsWithProgress): array
+    public static function buildDirectionsList(array $directionsWithProgress): array
     {
         return array_map(
-            [$this, 'buildDirectionShort'],
+            [self::class, 'buildDirectionShort'],
             $directionsWithProgress
         );
     }
 
-    public function buildDirectionShort(DirectionProgressData $directionData): DirectionResponse
+    public static function buildDirectionShort(DirectionProgressData $directionData): DirectionResponse
     {
         return new DirectionResponse(
             id: $directionData->direction->getId(),

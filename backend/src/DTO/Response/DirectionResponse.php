@@ -2,7 +2,9 @@
 
 namespace App\DTO\Response;
 
-class DirectionResponse
+use JsonSerializable;
+
+class DirectionResponse implements JsonSerializable
 {
     public function __construct(
         public int        $id,
@@ -18,7 +20,7 @@ class DirectionResponse
     /**
      * Трансформировать DTO в массив для JSON
      */
-    public function toArray(): array
+    public function jsonSerialize(): array
     {
         return [
             'id'                     => $this->id,

@@ -14,7 +14,6 @@ readonly class DirectionService
     public function __construct(
         private DirectionRepository      $directionRepository,
         private UserProgressRepository   $progressRepository,
-        private DirectionResponseBuilder $responseBuilder,
     ) {}
 
     public function getAllDirectionsWithUserProgress(User $user): array
@@ -32,7 +31,7 @@ readonly class DirectionService
             );
         }
 
-        return $this->responseBuilder->buildDirectionsList($directionsWithProgress);
+        return DirectionResponseBuilder::buildDirectionsList($directionsWithProgress);
     }
 
     private function calculateProgress(array $userProgress): int

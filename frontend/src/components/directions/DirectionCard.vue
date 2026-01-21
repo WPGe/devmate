@@ -11,7 +11,7 @@
           :to="`/directions/${direction.id}`"
           class="btn btn-primary btn-small"
       >
-        Начать
+        Перейти
       </RouterLink>
     </div>
 

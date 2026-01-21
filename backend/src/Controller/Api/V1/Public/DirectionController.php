@@ -91,8 +91,7 @@ class DirectionController extends AbstractController
         );
 
         return $this->json([
-            'status' => 'success',
-            'data'   => $projects['projects'],
+            'data'   => $projects,
         ]);
     }
 
